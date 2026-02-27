@@ -15,6 +15,11 @@ class FormController{
      */
     #manager
 
+    /**
+     * 
+     * @param {FormFieldType} formfieldList 
+     * @param {Manager} manager 
+     */
     constructor(formfieldList,manager){
         this.#manager = manager
         this.#formFieldElemList = []
@@ -32,9 +37,12 @@ class FormController{
                 const elem = this.#createElem()
                 if(elem){
                     this.#manager.addElement(elem)
+                    e.target.reset()
                 }
             }
+            
         )
+        document.body.appendChild(form)
     }
 
     #createElem(){
@@ -77,6 +85,14 @@ class FormField{
      */
     #required
 
+    /**
+     * 
+     * @param {string} id 
+     * @param {string} name 
+     * @param {string} label 
+     * @param {boolean} required 
+     * @param {HTMLFormElement} parent 
+     */
     constructor(id,name,label,required,parent){
 
         const {input, errorElement} = createInputField({id,name,labelContent: label,parent})
@@ -107,3 +123,5 @@ class FormField{
         return valid
     }
 }
+
+export {FormController}

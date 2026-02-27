@@ -35,7 +35,7 @@ const tbodyRenderColspan = (tbody, element) => {
     createTableCell('td', element.evszam, tr)
     const td2 = createTableCell('td', element.jaro1, tr)
     
-    if(element) {
+    if(element.jaro2) {
         createTableCell('td', element.jaro2, tr)
     }else{
         td2.colSpan = 2;
@@ -51,14 +51,15 @@ const tbodyRenderRowspan = (tbody, element) => {
     const tr = document.createElement('tr');
     tbody.appendChild(tr);
     const td1 = createTableCell('td', element.verscsoport, tr)
-    createTableCell('td', element.vers1, tr)
-    createTableCell('td', element.evszam1, tr)
+    const td2 = createTableCell('td', element.vers1, tr)
+    const td3 = createTableCell('td', element.evszam1, tr)
     if(element.vers2 && element.evszam2) {
         td1.rowSpan = 2;
         const tr2 = document.createElement('tr'); 
-        createTableCell('td', element.vers2, tr2)
-        createTableCell('td', element.evszam2, tr2)
+        const td4 = createTableCell('td', element.vers2, tr2)
+        const td5 = createTableCell('td', element.evszam2, tr2)
     }
+
 }
 
 /**
@@ -90,6 +91,7 @@ const createInputField = ({id, name, labelContent, parent}) =>{
     
     const label = document.createElement('label');
     label.innerText = labelContent;
+    label.htmlFor = id
     div.appendChild(label);
     const input = document.createElement('input')
     div.appendChild(input);

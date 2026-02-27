@@ -16,6 +16,11 @@ class Table{
      */
     #tbody
 
+    /**
+     * 
+     * @param {HeaderType} headArray 
+     * @param {Manager} manager 
+     */
     constructor(headArray,manager){
         this.#manager = manager
         const tbody = createTable(document.body,
@@ -32,6 +37,13 @@ class Table{
         this.#tbody = tbody
     }
 
+    /**
+     * 
+     * @callback
+     * @param {HTMLTableSectionElement}
+     * @param {ColspanType[] | RowspanType[]}
+     * @returns {void}
+     */
     setAppendRow(tablecall){
         this.#manager.addManagerCall = (elem) => {
             tablecall(this.#tbody, elem)
